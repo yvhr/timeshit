@@ -1,0 +1,25 @@
+notion:
+  token: "ntn_your_token_here"
+  database_id: "your_32_char_database_id"  # Accepts: 32-char hex, UUID with dashes, or full Notion URL
+  # Property names in YOUR Notion database — adjust to match
+  fields:
+    title: "Name"             # title property → Tasks column (first line)
+    description: "Description" # rich_text → Tasks column (second line)
+    duration: "Duration"       # number property → converted to hours
+    project: "Project"         # select property → used for --project filter
+  duration_unit: "minutes"     # "minutes" or "hours" — what unit Duration is stored in
+
+google_sheets:
+  service_account_key_path: "./service-account-key.json"
+  start_row: 10               # first data row in the template
+  # end_row: 45               # row with formulas (e.g., =SUM) — data is inserted above it
+                               # omit to auto-detect by scanning for "Total" or =SUM()
+  # Column ranges — use "A:B" for merged cells, "G" for single column
+  columns:
+    date: "A:B"              # merged range for date (MM/DD/YYYY)
+    tasks: "C:F"             # merged range for task name + description
+    hours: "G"               # single column, pre-computed hours
+
+defaults:
+  date_format: "MM/DD/YYYY"
+  project: null              # Default --project filter (null = no filter)
